@@ -1,0 +1,43 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.mocks.dart"
+    - "build/**"
+    - "lib/generated/**"
+
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # Additional rules for better code quality
+    avoid_print: true
+    prefer_single_quotes: true
+    sort_constructors_first: true
+    lines_longer_than_80_chars: false
+    
+    # Disable some rules for generated files
+    avoid_redundant_argument_values: false
+    public_member_api_docs: false
+    
+    # Performance rules
+    avoid_function_literals_in_foreach_calls: true
+    prefer_for_elements_to_map_fromIterable: true
+    prefer_spread_collections: true
+    
+    # Style preferences
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
+    prefer_final_locals: true
+    require_trailing_commas: true
+    
+    # Error prevention
+    always_use_package_imports: true
+    avoid_dynamic_calls: true
+    depend_on_referenced_packages: true
